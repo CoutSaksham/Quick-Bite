@@ -1,0 +1,6 @@
+<h2><%= @current_user_email %></h2>
+<% if !current_user %>
+  <%= button_to "Sign in", new_user_session_path, method: :get %>
+<% else %>
+  <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+<% end %>
