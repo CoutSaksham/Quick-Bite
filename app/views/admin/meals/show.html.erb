@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @meal %>
+
+<div>
+  <%= link_to "Edit this meal", edit_admin_meal_path(@meal) %> |
+  <%= link_to "Back to meals", admin_meals_path %>
+
+  <%= button_to "Destroy this meal", admin_meal_path(@meal), method: :delete %>
+</div>

@@ -1,0 +1,54 @@
+<%= form_with(model: [:admin, meal], data: { controller: "nested-fields" }) do |form| %>
+  <% if meal.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(meal.errors.count, "error") %> prohibited this meal from being saved:</h2>
+
+      <ul>
+        <% meal.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :active, style: "display: block" %>
+    <%= form.check_box :active %>
+  </div>
+
+  <fieldset>
+    <legend>Ingredients</legend>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ingredient</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody data-nested-fields-target="container">
+        <%= form.fields_for :ingredient_meals do |ingredient_meal_form| %>
+          <%= render "ingredient_fields", form: ingredient_meal_form, ingredients: @ingredients %>
+        <% end %>
+      </tbody>
+    </table>
+
+    <template data-nested-fields-target="template">
+      <%= form.fields_for :ingredient_meals, IngredientMeal.new, child_index: "NEW_RECORD" do |ingredient_meal_form| %>
+        <%= render "ingredient_fields", form: ingredient_meal_form, ingredients: @ingredients %>
+      <% end %>
+    </template>
+
+    <button type="button" data-action="nested-fields#add">Add an ingredient</button>
+  </fieldset>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

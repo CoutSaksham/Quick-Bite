@@ -1,6 +1,6 @@
-class CreateLocations < ActiveRecord::Migration[8.1]
+class CreateStores < ActiveRecord::Migration[8.1]
   def change
-    create_table :locations do |t|
+    create_table :stores do |t|
       t.string :name, null: false
       t.timestamp :opening_time, null: false
       t.timestamp :closing_time, null: false

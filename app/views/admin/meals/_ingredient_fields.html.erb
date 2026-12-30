@@ -1,0 +1,14 @@
+<tr data-nested-fields-row data-new-record="<%= form.object.new_record? %>">
+  <td>
+    <%= form.label :ingredient_id, "Ingredient" %>
+    <%= form.collection_select :ingredient_id, ingredients, :id, :name, { include_blank: true } %>
+  </td>
+  <td>
+    <%= form.label :quantity, "Quantity" %>
+    <%= form.number_field :quantity, min: 1 %>
+  </td>
+  <td>
+    <%= form.hidden_field :_destroy %>
+    <button type="button" data-action="nested-fields#remove">Remove</button>
+  </td>
+</tr>
