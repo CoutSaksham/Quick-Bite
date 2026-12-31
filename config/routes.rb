@@ -3,6 +3,10 @@ Rails.application.routes.draw do
     registrations: "users/registrations"
   }
 
+  namespace :admin do
+    root "admin#dashboard"
+  end
+
   root "root#index"
 
   get "up" => "rails/health#show", as: :rails_health_check
