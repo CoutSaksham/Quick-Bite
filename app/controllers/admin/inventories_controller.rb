@@ -1,10 +1,11 @@
 module Admin
   class InventoriesController < BaseAdminController
-    before_action :set_inventory, only: %i[ show edit update destroy ]
+    before_action :set_inventory, only: %i[ show edit update destroy update_quantity]
+    before_action :set_form_options, only: %i[ new create edit update ]
 
     # GET /admin/inventories or /admin/inventories.json
     def index
-      @inventories = Inventory.all
+      @inventories = Inventory.includes([:store, :ingredient]).all
     end
 
     # GET /admin/inventories/1 or /admin/inventories/1.json
@@ -48,19 +49,47 @@ module Admin
       end
     end
 
+    def update_quantity
+      num = params[:num].to_i
+      num = -num.abs if params[:direction] == "reduce"
+      @inventory.quantity += num
+      if @inventory.quantity <= 0
+        destroy
+        return
+      end
+      notice = num.positive? ? "Inventory quantity increased." : "Inventory quantity decreased."
+      respond_to do |format|
+        if @inventory.save
+          format.html { redirect_to admin_inventory_path(@inventory), notice: notice }
+          format.json { render :show, status: :created, location: @inventory }
+        else
+          format.html { render :new, status: :unprocessable_content }
+          format.json { render json: @inventory.errors, status: :unprocessable_content }
+        end
+      end
+    end
+
     # DELETE /admin/inventories/1 or /admin/inventories/1.json
     def destroy
-      @inventory.destroy!
-
-      respond_to do |format|
-        format.html { redirect_to admin_inventories_path, notice: "Inventory was successfully destroyed.", status: :see_other }
-        format.json { head :no_content }
+      if @inventory.destroy
+        redirect_to admin_inventories_path,
+          notice: "Inventory was successfully destroyed.",
+          status: :see_other
+      else
+        redirect_to admin_inventories_path,
+          alert: @inventory.errors.full_messages.to_sentence,
+          status: :see_other
       end
     end
 
     private
       def set_inventory
         @inventory = Inventory.find(params.expect(:id))
+      end
+
+      def set_form_options
+        @locations = Store.order(:name)
+        @ingredients = Ingredient.order(:name)
       end
 
       def inventory_params

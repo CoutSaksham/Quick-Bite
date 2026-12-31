@@ -1,6 +1,6 @@
 <%= form_with(model: [:admin, meal], data: { controller: "nested-fields" }) do |form| %>
   <% if meal.errors.any? %>
-    <div style="color: red">
+    <div class="form-errors">
       <h2><%= pluralize(meal.errors.count, "error") %> prohibited this meal from being saved:</h2>
 
       <ul>
@@ -12,12 +12,12 @@
   <% end %>
 
   <div>
-    <%= form.label :name, style: "display: block" %>
+    <%= form.label :name, class: "field-label" %>
     <%= form.text_field :name %>
   </div>
 
   <div>
-    <%= form.label :active, style: "display: block" %>
+    <%= form.label :active, class: "field-label" %>
     <%= form.check_box :active %>
   </div>
 

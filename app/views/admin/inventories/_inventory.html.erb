@@ -1,16 +1,36 @@
 <div id="<%= dom_id inventory %>">
   <div>
     <strong>Store:</strong>
-    <%= inventory.store_id %>
+    <%= inventory.store.name %>
   </div>
 
   <div>
     <strong>Ingredient:</strong>
-    <%= inventory.ingredient_id %>
+    <%= inventory.ingredient.name %>
   </div>
 
   <div>
     <strong>Quantity:</strong>
     <%= inventory.quantity %>
   </div>
+
+  <details>
+    <summary>Adjust quantity</summary>
+
+    <div>
+      <%= form_with url: update_quantity_admin_inventory_path(inventory), method: :patch do %>
+        <%= label_tag dom_id(inventory, :add_quantity), "Add more?" %>
+        <%= number_field_tag :num, nil, id: dom_id(inventory, :add_quantity), min: 1, step: 1, required: true %>
+        <%= button_tag "Add", type: "submit", name: "direction", value: "add" %>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form_with url: update_quantity_admin_inventory_path(inventory), method: :patch do %>
+        <%= label_tag dom_id(inventory, :reduce_quantity), "Reduce?" %>
+        <%= number_field_tag :num, nil, id: dom_id(inventory, :reduce_quantity), min: 1, step: 1, required: true %>
+        <%= button_tag "Reduce", type: "submit", name: "direction", value: "reduce" %>
+      <% end %>
+    </div>
+  </details>
 </div>
