@@ -1,0 +1,23 @@
+<div id="<%= dom_id store %>">
+  <% if store.is_default %>
+    <div>
+      <strong>This is the default location</strong>
+    </div>
+  <% end %>
+  
+  <div>
+    <strong>Name:</strong>
+    <%= store.name %>
+  </div>
+
+  <div>
+    <strong>Opening time:</strong>
+    <%= store.opening_time %>
+  </div>
+
+  <div>
+    <strong>Closing time:</strong>
+    <%= store.closing_time %>
+  </div>
+
+</div>

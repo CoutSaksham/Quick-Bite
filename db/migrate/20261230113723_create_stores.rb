@@ -1,0 +1,11 @@
+class CreateStores < ActiveRecord::Migration[8.1]
+  def change
+    create_table :stores do |t|
+      t.string :name, null: false
+      t.timestamp :opening_time, null: false
+      t.timestamp :closing_time, null: false
+
+      t.timestamps
+    end
+  end
+end

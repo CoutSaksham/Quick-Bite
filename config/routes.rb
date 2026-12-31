@@ -4,7 +4,10 @@ Rails.application.routes.draw do
   }
 
   namespace :admin do
+    resources :meals
+    resources :ingredients
     root "admin#dashboard"
+    resources :stores
   end
 
   root "root#index"
