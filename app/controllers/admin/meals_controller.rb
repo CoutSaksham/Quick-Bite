@@ -1,5 +1,5 @@
 module Admin
-  class MealsController < ApplicationController
+  class MealsController < BaseAdminController
     before_action :set_meal, only: %i[ show edit update destroy ]
     before_action :set_ingredients, only: %i[ new create edit update ]
 
