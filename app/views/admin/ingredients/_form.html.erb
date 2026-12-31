@@ -1,6 +1,6 @@
 <%= form_with(model: [:admin, ingredient]) do |form| %>
   <% if ingredient.errors.any? %>
-    <div style="color: red">
+    <div class="form-errors">
       <h2><%= pluralize(ingredient.errors.count, "error") %> prohibited this ingredient from being saved:</h2>
 
       <ul>
@@ -12,22 +12,22 @@
   <% end %>
 
   <div>
-    <%= form.label :name, style: "display: block" %>
+    <%= form.label :name, class: "field-label" %>
     <%= form.text_field :name %>
   </div>
 
   <div>
-    <%= form.label :price, style: "display: block" %>
+    <%= form.label :price, class: "field-label" %>
     <%= form.text_field :price %>
   </div>
 
   <div>
-    <%= form.label :category, style: "display: block" %>
+    <%= form.label :category, class: "field-label" %>
     <%= form.select :category, Ingredient.categories.keys.map { |category| [category.humanize, category] } %>
   </div>
 
   <div>
-    <%= form.label :add_on_quantity, style: "display: block" %>
+    <%= form.label :add_on_quantity, class: "field-label" %>
     <%= form.number_field :add_on_quantity, min: 0 %>
   </div>
 

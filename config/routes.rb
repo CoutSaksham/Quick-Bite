@@ -4,6 +4,11 @@ Rails.application.routes.draw do
   }
 
   namespace :admin do
+    resources :inventories do
+      member do
+        patch :update_quantity
+      end
+    end
     resources :meals
     resources :ingredients
     root "admin#dashboard"

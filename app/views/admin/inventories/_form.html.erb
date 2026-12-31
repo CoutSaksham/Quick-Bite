@@ -1,0 +1,32 @@
+<%= form_with(model: [:admin, inventory]) do |form| %>
+  <% if inventory.errors.any? %>
+    <div class="form-errors">
+      <h2><%= pluralize(inventory.errors.count, "error") %> prohibited this inventory from being saved:</h2>
+
+      <ul>
+        <% inventory.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :store_id, "Location", class: "field-label" %>
+    <%= form.collection_select :store_id, @locations, :id, :name, { prompt: "Select a location" } %>
+  </div>
+
+  <div>
+    <%= form.label :ingredient_id, "Ingredient", class: "field-label" %>
+    <%= form.collection_select :ingredient_id, @ingredients, :id, :name, { prompt: "Select an ingredient" } %>
+  </div>
+
+  <div>
+    <%= form.label :quantity, class: "field-label" %>
+    <%= form.number_field :quantity, min: 0 %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

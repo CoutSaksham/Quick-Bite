@@ -1,0 +1,8 @@
+<%= render @inventory %>
+
+<div>
+  <%= link_to "Edit this inventory", edit_admin_inventory_path(@inventory) %> |
+  <%= link_to "Back to inventories", admin_inventories_path %>
+
+  <%= button_to "Destroy this inventory", admin_inventory_path(@inventory), method: :delete %>
+</div>
