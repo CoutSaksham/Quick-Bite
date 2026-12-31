@@ -1,5 +1,5 @@
 module Admin
-  class IngredientsController < ApplicationController
+  class IngredientsController < BaseAdminController
     before_action :set_ingredient, only: %i[ show edit update destroy ]
 
     # GET /admin/ingredients or /admin/ingredients.json
