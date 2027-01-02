@@ -2,8 +2,14 @@
 
 <h1>Inventories</h1>
 
+<%= search_form_for @q, url: admin_inventories_path do |form| %>
+  <%= form.label :store_slug_eq, "Store" %>
+  <%= form.collection_select :store_slug_eq, @stores, :slug, :name, { include_blank: "All stores" } %>
+  <%= form.submit "Filter", name: nil %>
+<% end %>
+
 <div id="inventories">
-  <% @inventories.each do |inventory| %>
+  <% @store_wise_inventories.each do |inventory| %>
     <%= render inventory %>
     <p>
       <%= link_to "Show this inventory", admin_inventory_path(inventory) %>

@@ -12,6 +12,14 @@ class Store < ApplicationRecord
   before_save :set_slug
   before_save :reset_default_store, if: :is_default?
 
+  def self.ransackable_attributes(auth_object = nil)
+    %w[slug]
+  end
+
+  def self.ransackable_associations(auth_object = nil)
+    ["address", "inventories"]
+  end
+
   private def set_default_opening_and_closing_times
     self.opening_time ||= DEFAULT_OPENING_TIME
     self.closing_time ||= DEFAULT_CLOSING_TIME

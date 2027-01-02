@@ -29,7 +29,12 @@ module Admin
 
       respond_to do |format|
         if @meal.save
-          format.html { redirect_to admin_meal_path(@meal), notice: "Meal was successfully created." }
+          notice = if @meal.made_inactive_due_to_duplicate?
+            "Meal made inactive since a meal with the same name is already active"
+          else
+            "Meal was successfully created."
+          end
+          format.html { redirect_to admin_meal_path(@meal), notice: notice }
           format.json { render :show, status: :created, location: admin_meal_url(@meal) }
         else
           format.html { render :new, status: :unprocessable_content }
