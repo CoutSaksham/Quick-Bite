@@ -5,7 +5,10 @@ module Admin
 
     # GET /admin/inventories or /admin/inventories.json
     def index
-      @inventories = Inventory.includes([:store, :ingredient]).all
+      @q = Inventory.ransack(params[:q])
+      @inventories = @q.result.includes(:store, :ingredient)
+      @store_wise_inventories = @inventories.sort_by { |inventory| inventory.store.name }
+      @stores = Store.order(:name)
     end
 
     # GET /admin/inventories/1 or /admin/inventories/1.json
